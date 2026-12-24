@@ -1,0 +1,734 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskPay — Earn Coins &amp; Withdraw Instant UPI Cash</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#022C22',
+        'on-surface': '#FFFFFF',
+        'surface-container-lowest': '#011D16',
+        'surface-container-low': '#03362A',
+        'surface-container': '#064E3B',
+        'surface-container-high': '#085C46',
+        'surface-container-highest': '#0B6E54',
+        'on-surface-variant': '#C2EBDC',
+        'primary': '#047857',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#064E3B',
+        'on-primary-container': '#9FFDD3',
+        'accent': '#FBBF24',
+        'on-accent': '#022C22',
+        'accent-amber': '#F59E0B',
+        'on-accent-amber': '#022C22',
+        'outline': '#42A17D',
+        'outline-variant': '#194035',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'card-lift': '280ms',
+        'surface-enter': '500ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-lift': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes blobDriftOne { 0%, 100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(48px,-36px,0) scale(1.08); } }
+    @keyframes blobDriftTwo { 0%, 100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-44px,32px,0) scale(1.06); } }
+    .ambient-blob-1 { animation: blobDriftOne 16s ease-in-out infinite; }
+    .ambient-blob-2 { animation: blobDriftTwo 20s ease-in-out infinite; }
+    @keyframes floatPhone { 0%, 100% { transform: translateY(0px) rotateY(-6deg) rotateX(3deg); } 50% { transform: translateY(-12px) rotateY(-3deg) rotateX(5deg); } }
+    @keyframes floatChipA { 0%, 100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-10px,0); } }
+    @keyframes floatChipB { 0%, 100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,10px,0); } }
+    @keyframes spinWheelSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .phone-3d-float { transform-style: preserve-3d; animation: floatPhone 6s ease-in-out infinite; }
+    .chip-float-a { animation: floatChipA 4.8s ease-in-out infinite; }
+    .chip-float-b { animation: floatChipB 5.4s ease-in-out infinite; }
+    .spin-wheel-icon { animation: spinWheelSlow 9s linear infinite; }
+    .btn-shimmer { position: relative; overflow: hidden; }
+    .btn-shimmer::after {
+      content: ""; position: absolute; inset: 0; width: 45%;
+      background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.45) 50%, transparent 100%);
+      transform: translateX(-160%); animation: shimmerSweep 3.8s ease-in-out infinite; pointer-events: none;
+    }
+    @keyframes shimmerSweep { 0%, 55% { transform: translateX(-160%); } 100% { transform: translateX(320%); } }
+    .reveal-item { opacity: 0; transform: translateY(22px); transition: opacity 550ms cubic-bezier(0.16,1,0.3,1), transform 550ms cubic-bezier(0.16,1,0.3,1); }
+    .reveal-item.is-visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-blob-1, .ambient-blob-2, .phone-3d-float, .chip-float-a, .chip-float-b, .spin-wheel-icon, .btn-shimmer::after { animation: none !important; }
+      .reveal-item { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent selection:text-on-accent">
+
+  <div class="relative min-h-screen overflow-x-clip">
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+      <div class="ambient-blob-1 absolute -top-24 -left-24 w-96 h-96 rounded-full bg-primary/35 blur-3xl"></div>
+      <div class="ambient-blob-2 absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-accent/10 blur-3xl"></div>
+      <div class="ambient-blob-1 absolute -bottom-32 left-1/3 w-80 h-80 rounded-full bg-surface-container-highest/40 blur-3xl"></div>
+    </div>
+
+    <!-- 1. Sticky Glass Navbar -->
+    <header class="sticky top-0 z-40 border-b border-outline-variant/80 bg-surface/75 backdrop-blur-md">
+      <nav class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md" aria-label="Primary navigation">
+        <a href="#top" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+          <span class="w-10 h-10 rounded-md bg-accent text-on-accent flex items-center justify-center shadow-lg">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">payments</span>
+          </span>
+          <span class="flex flex-col">
+            <span class="font-headline text-title-lg text-on-surface tracking-tight leading-none">TaskPay</span>
+            <span class="font-mono text-label-sm text-accent leading-none mt-1">EARN &amp; UPI</span>
+          </span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#features" class="font-label text-label-lg text-on-surface-variant hover:text-accent transition-colors duration-state-change">Features</a>
+          <a href="#how-it-works" class="font-label text-label-lg text-on-surface-variant hover:text-accent transition-colors duration-state-change">How It Works</a>
+          <a href="#faq" class="font-label text-label-lg text-on-surface-variant hover:text-accent transition-colors duration-state-change">FAQ</a>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="https://www.mediafire.com/file/7mgnhrc76lccmya/base+(6).apk/file" target="_blank" rel="noopener noreferrer" class="apk-download-link btn-shimmer hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-accent text-on-accent font-label text-label-lg transition-transform duration-state-change hover:bg-accent-amber hover:-translate-y-0.5">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span>Download APK</span>
+          </a>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container/70 text-on-surface border border-outline-variant hover:bg-surface-container-high">
+            <span id="mobile-menu-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </nav>
+
+      <div id="mobile-menu" hidden class="md:hidden border-t border-outline-variant/80 bg-surface-container-lowest/95 backdrop-blur-md px-gutter-md py-gutter-lg">
+        <div class="flex flex-col gap-gutter-md">
+          <a href="#features" class="mobile-nav-link font-label text-label-lg text-on-surface-variant hover:text-accent py-gutter-xs">Features</a>
+          <a href="#how-it-works" class="mobile-nav-link font-label text-label-lg text-on-surface-variant hover:text-accent py-gutter-xs">How It Works</a>
+          <a href="#faq" class="mobile-nav-link font-label text-label-lg text-on-surface-variant hover:text-accent py-gutter-xs">FAQ</a>
+          <a href="https://www.mediafire.com/file/7mgnhrc76lccmya/base+(6).apk/file" target="_blank" rel="noopener noreferrer" class="apk-download-link mobile-nav-link btn-shimmer inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-accent text-on-accent font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span>Download APK</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="relative z-10">
+      <!-- 2. Hero Section -->
+      <section class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl pt-12 pb-16 lg:pt-20 lg:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
+            <div role="status" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-surface-container/80 border border-accent/40 backdrop-blur-md text-on-surface">
+              <span class="w-2.5 h-2.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+              <span class="font-mono text-mono-md text-accent tabular-nums">2,000 Coins = ₹10.00</span>
+              <span class="font-label text-label-sm text-on-surface-variant">• Instant UPI</span>
+            </div>
+
+            <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+              Turn Daily Micro-Tasks Into Instant UPI Cash
+            </h1>
+
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Earn coins every day through guided app tasks with video tutorials, lucky spin wheels, daily quizzes, and gift code drops—then withdraw straight to your UPI ID in seconds.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="https://www.mediafire.com/file/7mgnhrc76lccmya/base+(6).apk/file" target="_blank" rel="noopener noreferrer" class="apk-download-link btn-shimmer inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-accent text-on-accent font-label text-label-lg transition-transform duration-state-change hover:bg-accent-amber hover:-translate-y-0.5">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">android</span>
+                <span>Download APK (Free)</span>
+              </a>
+
+              <button id="walkthrough-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-surface-container/60 text-on-surface border border-outline/40 backdrop-blur-md font-label text-label-lg transition-transform duration-state-change hover:bg-surface-container-high hover:-translate-y-0.5">
+                <span class="material-symbols-outlined text-title-lg text-accent" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">play_circle</span>
+                <span>Watch Walkthrough</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-lg pt-gutter-sm text-on-surface-variant">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-success" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified_user</span>
+                <span class="font-label text-label-sm">Screenshot-verified payouts</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-accent" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">bolt</span>
+                <span class="font-label text-label-sm">500 Coins signup bonus</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 relative flex items-center justify-center py-8" style="perspective: 1100px;">
+            <div class="chip-float-a absolute top-4 left-0 sm:-left-4 z-20 flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-surface-container/90 backdrop-blur-md border border-success/40 shadow-xl">
+              <span class="w-8 h-8 rounded-full bg-success/20 text-success flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm text-on-surface">Task Approved</span>
+                <span class="font-mono text-mono-md text-accent tabular-nums">+350 Coins</span>
+              </div>
+            </div>
+
+            <div class="chip-float-b absolute bottom-8 right-0 sm:-right-4 z-20 flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-surface-container/90 backdrop-blur-md border border-accent/50 shadow-xl">
+              <span class="w-8 h-8 rounded-full bg-accent/20 text-accent flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">account_balance_wallet</span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm text-on-surface">UPI Paid</span>
+                <span class="font-mono text-mono-md text-success tabular-nums">₹50.00</span>
+              </div>
+            </div>
+
+            <div class="phone-3d-float relative w-72 sm:w-80 rounded-xl bg-surface-container-lowest border-2 border-outline/40 p-3 shadow-2xl">
+              <div class="w-24 h-5 mx-auto mb-3 rounded-full bg-surface-container flex items-center justify-center">
+                <div class="w-10 h-1 rounded-full bg-outline/50"></div>
+              </div>
+              <div class="rounded-lg bg-surface p-gutter-md flex flex-col gap-gutter-md border border-outline-variant/60">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="w-6 h-6 rounded-sm bg-accent text-on-accent flex items-center justify-center">
+                      <span class="material-symbols-outlined text-label-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">payments</span>
+                    </span>
+                    <span class="font-headline text-label-lg text-on-surface">TaskPay</span>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container border border-accent/40 font-mono text-label-sm text-accent tabular-nums">
+                    <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">local_fire_department</span>
+                    <span>Day 5</span>
+                  </span>
+                </div>
+
+                <div class="rounded-md bg-gradient-to-br from-surface-container-lowest to-surface-container p-gutter-md border border-outline/40 flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-on-surface-variant">Available Balance</span>
+                    <span class="font-mono text-mono-md text-accent tabular-nums">≈ ₹62.25</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="font-mono text-mono-lg text-on-surface tabular-nums">12,450</span>
+                    <span class="font-label text-label-sm text-accent">COINS</span>
+                  </div>
+                  <div class="pt-gutter-xs flex items-center justify-between gap-gutter-sm">
+                    <span class="h-1.5 flex-1 rounded-full bg-surface-container-lowest overflow-hidden">
+                      <span class="block h-full w-4/5 rounded-full bg-accent"></span>
+                    </span>
+                    <span class="font-label text-label-sm text-on-primary-container">UPI Ready</span>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                  <div class="rounded-md bg-surface-container/70 border border-outline-variant p-gutter-sm flex flex-col items-center text-center gap-gutter-xs">
+                    <span class="w-10 h-10 rounded-full bg-accent/15 border border-accent/40 flex items-center justify-center text-accent">
+                      <span class="material-symbols-outlined spin-wheel-icon text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">cyclone</span>
+                    </span>
+                    <span class="font-label text-label-sm text-on-surface">Spin Wheel</span>
+                    <span class="font-mono text-label-sm text-accent tabular-nums">3 Left</span>
+                  </div>
+
+                  <div class="rounded-md bg-surface-container/70 border border-outline-variant p-gutter-sm flex flex-col items-center text-center gap-gutter-xs">
+                    <span class="w-10 h-10 rounded-full bg-success/15 border border-success/40 flex items-center justify-center text-success">
+                      <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">quiz</span>
+                    </span>
+                    <span class="font-label text-label-sm text-on-surface">Daily Quiz</span>
+                    <span class="font-mono text-label-sm text-success tabular-nums">+150 Coins</span>
+                  </div>
+                </div>
+
+                <div class="rounded-md bg-surface-container-low border border-outline-variant/80 p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="w-9 h-9 rounded-sm bg-primary/60 text-accent flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">smart_display</span>
+                    </span>
+                    <div class="min-w-0">
+                      <p class="font-label text-label-sm text-on-surface truncate">FinSave App Install</p>
+                      <p class="font-body text-label-sm text-on-surface-variant truncate">Video guide • 2 min</p>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-accent text-on-accent font-mono text-label-sm tabular-nums shrink-0">+350</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Stats Bar -->
+      <section class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl pb-16 lg:pb-24">
+        <div class="reveal-item grid grid-cols-2 lg:grid-cols-4 gap-gutter-md lg:gap-gutter-lg p-gutter-lg lg:p-gutter-xl rounded-xl bg-surface-container/50 backdrop-blur-md border border-outline/25">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="stat-counter font-mono text-mono-lg text-accent tabular-nums" data-target="50000" data-suffix="+">0</span>
+            <span class="font-body text-body-md text-on-surface-variant">Active Users Earning Daily</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="stat-counter font-mono text-mono-lg text-on-surface tabular-nums" data-target="500" data-suffix=" Coins">0</span>
+            <span class="font-body text-body-md text-on-surface-variant">Instant Signup Bonus</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="stat-counter font-mono text-mono-lg text-accent tabular-nums" data-target="2000" data-suffix=" Coins">0</span>
+            <span class="font-body text-body-md text-on-surface-variant">Min Withdrawal (₹10.00)</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="stat-counter font-mono text-mono-lg text-success tabular-nums" data-target="100" data-suffix="% Free">0</span>
+            <span class="font-body text-body-md text-on-surface-variant">Zero Deposit or Hidden Fees</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Features Grid -->
+      <section id="features" class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-16 lg:py-24">
+        <div class="reveal-item max-w-2xl mb-12 flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Six Ways to Stack Coins Every Day</h2>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty">Whether you have two minutes between classes or want higher-paying app offers, every activity credits straight to your TaskPay wallet.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="reveal-item h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container/50 backdrop-blur-md border border-outline/25 transition-transform duration-card-lift hover:-translate-y-1 hover:border-accent/40">
+            <header class="flex items-center gap-gutter-md">
+              <div class="w-12 h-12 rounded-md bg-primary/50 border border-outline/30 flex items-center justify-center text-accent shrink-0">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">smart_display</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface">App Tasks + Video Guides</h3>
+                <p class="font-mono text-label-sm text-accent">Up to 1,200 Coins / Task</p>
+              </div>
+            </header>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">Watch a short step-by-step video walkthrough before starting, upload your completion screenshot, and collect verified coins.</p>
+          </article>
+
+          <article class="reveal-item h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container/50 backdrop-blur-md border border-outline/25 transition-transform duration-card-lift hover:-translate-y-1 hover:border-accent/40">
+            <header class="flex items-center gap-gutter-md">
+              <div class="w-12 h-12 rounded-md bg-primary/50 border border-outline/30 flex items-center justify-center text-accent shrink-0">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">casino</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface">Spin Wheel &amp; Daily Quiz</h3>
+                <p class="font-mono text-label-sm text-accent">Fresh Rewards Every 24h</p>
+              </div>
+            </header>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">Use your daily free spins for instant coin multipliers and answer quick trivia questions to boost your wallet balance.</p>
+          </article>
+
+          <article class="reveal-item h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container/50 backdrop-blur-md border border-outline/25 transition-transform duration-card-lift hover:-translate-y-1 hover:border-accent/40">
+            <header class="flex items-center gap-gutter-md">
+              <div class="w-12 h-12 rounded-md bg-primary/50 border border-outline/30 flex items-center justify-center text-accent shrink-0">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">redeem</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface">Gift Code Drops</h3>
+                <p class="font-mono text-label-sm text-accent">Limited-Time Bonus Codes</p>
+              </div>
+            </header>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">Redeem exclusive promo codes dropped inside our community channels for instant coin boosts with zero extra tasks.</p>
+          </article>
+
+          <article class="reveal-item h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container/50 backdrop-blur-md border border-outline/25 transition-transform duration-card-lift hover:-translate-y-1 hover:border-accent/40">
+            <header class="flex items-center gap-gutter-md">
+              <div class="w-12 h-12 rounded-md bg-primary/50 border border-outline/30 flex items-center justify-center text-accent shrink-0">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">event_available</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface">Daily Check-in Streaks</h3>
+                <p class="font-mono text-label-sm text-accent">7-Day Escalating Bonus</p>
+              </div>
+            </header>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">Open TaskPay once a day to claim guaranteed check-in coins, with bigger streak payouts on Day 5 and Day 7.</p>
+          </article>
+
+          <article class="reveal-item h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container/50 backdrop-blur-md border border-outline/25 transition-transform duration-card-lift hover:-translate-y-1 hover:border-accent/40">
+            <header class="flex items-center gap-gutter-md">
+              <div class="w-12 h-12 rounded-md bg-primary/50 border border-outline/30 flex items-center justify-center text-success shrink-0">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">currency_rupee</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface">UPI &amp; Gift Cards</h3>
+                <p class="font-mono text-label-sm text-success">2,000 Coins = ₹10.00</p>
+              </div>
+            </header>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">Cash out directly to PhonePe, GPay, or Paytm via UPI, or pick Google Play and shopping gift vouchers anytime.</p>
+          </article>
+
+          <article class="reveal-item h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container/50 backdrop-blur-md border border-outline/25 transition-transform duration-card-lift hover:-translate-y-1 hover:border-accent/40">
+            <header class="flex items-center gap-gutter-md">
+              <div class="w-12 h-12 rounded-md bg-primary/50 border border-outline/30 flex items-center justify-center text-accent shrink-0">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">support_agent</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface">Live Helpdesk Support</h3>
+                <p class="font-mono text-label-sm text-success">Fast Ticket Resolution</p>
+              </div>
+            </header>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">Stuck on a screenshot verification or payout check? Reach our in-app support desk directly for quick manual review.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. How It Works -->
+      <section id="how-it-works" class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-16 lg:py-24">
+        <div class="reveal-item max-w-2xl mb-12 flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">From Download to First UPI Payout in 3 Steps</h2>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty">Start with 500 bonus coins on signup and reach the 2,000-coin withdrawal mark in your very first session.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="reveal-item h-full flex flex-col gap-gutter-md p-gutter-xl rounded-lg bg-surface-container/40 backdrop-blur-md border border-outline/25 transition-transform duration-card-lift hover:-translate-y-1 hover:border-accent/40">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-accent/15 border border-accent/40 font-mono text-mono-md text-accent">Step 1</span>
+              <span class="material-symbols-outlined text-headline-md text-accent" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">download_for_offline</span>
+            </div>
+            <h3 class="font-title text-title-lg text-on-surface">Install TaskPay &amp; Claim 500 Coins</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">Download the lightweight Android APK, sign in with your mobile number or Google account, and receive 500 welcome coins immediately.</p>
+          </article>
+
+          <article class="reveal-item h-full flex flex-col gap-gutter-md p-gutter-xl rounded-lg bg-surface-container/40 backdrop-blur-md border border-outline/25 transition-transform duration-card-lift hover:-translate-y-1 hover:border-accent/40">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-accent/15 border border-accent/40 font-mono text-mono-md text-accent">Step 2</span>
+              <span class="material-symbols-outlined text-headline-md text-accent" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">task_alt</span>
+            </div>
+            <h3 class="font-title text-title-lg text-on-surface">Complete Guided Tasks &amp; Spins</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">Follow the built-in video guides for app tasks, upload your verification screenshot, and stack extra coins from daily check-ins and quizzes.</p>
+          </article>
+
+          <article class="reveal-item h-full flex flex-col gap-gutter-md p-gutter-xl rounded-lg bg-surface-container/40 backdrop-blur-md border border-outline/25 transition-transform duration-card-lift hover:-translate-y-1 hover:border-accent/40">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-success/15 border border-success/40 font-mono text-mono-md text-success">Step 3</span>
+              <span class="material-symbols-outlined text-headline-md text-success" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">account_balance</span>
+            </div>
+            <h3 class="font-title text-title-lg text-on-surface">Redeem Instantly via UPI</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">Once you hit 2,000 coins (₹10.00), enter your UPI ID or choose a gift card and receive your payout without waiting days.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section id="faq" class="max-w-4xl mx-auto px-gutter-md lg:px-gutter-xl py-16 lg:py-24">
+        <div class="reveal-item text-center max-w-2xl mx-auto mb-12 flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Frequently Asked Questions</h2>
+          <p class="font-body text-body-lg text-on-surface-variant">Everything you need to know about coin rates, task verification, and UPI withdrawals.</p>
+        </div>
+
+        <div class="reveal-item flex flex-col gap-gutter-md">
+          <details name="faq-group" open class="group rounded-md bg-surface-container/50 backdrop-blur-md border border-outline/25 overflow-hidden">
+            <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none select-none hover:bg-surface-container-high/40">
+              <span class="font-title text-title-md text-on-surface">What is the coin-to-INR conversion rate?</span>
+              <span class="material-symbols-outlined text-accent transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs border-t border-outline-variant/60">
+              <p class="font-body text-body-md text-on-surface-variant">Every 2,000 TaskPay coins equal ₹10.00. You can request a UPI withdrawal as soon as your balance reaches 2,000 coins, or save up for ₹25, ₹50, and ₹100 payouts.</p>
+            </div>
+          </details>
+
+          <details name="faq-group" class="group rounded-md bg-surface-container/50 backdrop-blur-md border border-outline/25 overflow-hidden">
+            <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none select-none hover:bg-surface-container-high/40">
+              <span class="font-title text-title-md text-on-surface">How does screenshot task verification work?</span>
+              <span class="material-symbols-outlined text-accent transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs border-t border-outline-variant/60">
+              <p class="font-body text-body-md text-on-surface-variant">Each app task includes a short video tutorial showing the exact steps. After completing the steps, upload your screenshot inside the task card—our verification system approves valid submissions quickly and credits your coins.</p>
+            </div>
+          </details>
+
+          <details name="faq-group" class="group rounded-md bg-surface-container/50 backdrop-blur-md border border-outline/25 overflow-hidden">
+            <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none select-none hover:bg-surface-container-high/40">
+              <span class="font-title text-title-md text-on-surface">How fast are UPI withdrawals processed?</span>
+              <span class="material-symbols-outlined text-accent transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs border-t border-outline-variant/60">
+              <p class="font-body text-body-md text-on-surface-variant">Most UPI transfers to PhonePe, Google Pay, and Paytm complete within seconds. Gift card codes are delivered directly in your TaskPay reward history.</p>
+            </div>
+          </details>
+
+          <details name="faq-group" class="group rounded-md bg-surface-container/50 backdrop-blur-md border border-outline/25 overflow-hidden">
+            <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none select-none hover:bg-surface-container-high/40">
+              <span class="font-title text-title-md text-on-surface">Is TaskPay free to join and use?</span>
+              <span class="material-symbols-outlined text-accent transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs border-t border-outline-variant/60">
+              <p class="font-body text-body-md text-on-surface-variant">Yes, TaskPay is 100% free with zero registration or withdrawal fees. New users automatically receive 500 bonus coins right after signing up.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 6. Final Download CTA Banner -->
+      <section id="download-apk" class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl pb-20 lg:pb-28">
+        <div class="reveal-item relative overflow-hidden rounded-xl bg-gradient-to-br from-surface-container to-primary border border-accent/35 p-gutter-xl lg:p-16 text-center flex flex-col items-center gap-gutter-lg shadow-2xl">
+          <span class="inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-surface/60 border border-accent/40 font-mono text-label-sm text-accent">
+            <span class="material-symbols-outlined text-label-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">celebration</span>
+            <span>+500 BONUS COINS ON SIGNUP</span>
+          </span>
+
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface max-w-2xl text-balance">
+            Ready to Turn Spare Minutes Into Real UPI Rewards?
+          </h2>
+
+          <p class="font-body text-body-lg text-on-surface-variant max-w-xl text-pretty">
+            Download the latest TaskPay Android APK, claim your 500-coin welcome bonus, and cash out your first ₹10.00 today.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs">
+            <a id="apk-download-trigger" href="https://www.mediafire.com/file/7mgnhrc76lccmya/base+(6).apk/file" target="_blank" rel="noopener noreferrer" class="apk-download-link btn-shimmer inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-accent text-on-accent font-label text-label-lg transition-transform duration-state-change hover:bg-accent-amber hover:-translate-y-0.5">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+              <span>Download APK (v2.4)</span>
+            </a>
+          </div>
+
+          <p id="apk-status-note" class="font-mono text-label-sm text-on-primary-container text-balance">
+            Android 8.0+ • Verified Safe Build • Hosted on MediaFire
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- 7. Footer -->
+    <footer class="relative z-10 border-t border-outline-variant/80 bg-surface-container-lowest/80">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-12 flex flex-col md:flex-row items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded-sm bg-accent text-on-accent flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">payments</span>
+          </span>
+          <span class="font-headline text-title-md text-on-surface">TaskPay</span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-gutter-lg">
+          <a href="#features" class="font-body text-body-md text-on-surface-variant hover:text-accent">Features</a>
+          <a href="#how-it-works" class="font-body text-body-md text-on-surface-variant hover:text-accent">How It Works</a>
+          <a href="#faq" class="font-body text-body-md text-on-surface-variant hover:text-accent">FAQ</a>
+          <a href="https://www.mediafire.com/file/7mgnhrc76lccmya/base+(6).apk/file" target="_blank" rel="noopener noreferrer" class="font-body text-body-md text-on-surface-variant hover:text-accent">Download APK</a>
+        </div>
+
+        <p class="font-body text-label-sm text-on-surface-variant">© 2026 TaskPay. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Walkthrough Modal -->
+    <div id="walkthrough-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-surface-container-lowest/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="walkthrough-title">
+      <div class="w-full max-w-lg rounded-xl bg-surface-container border border-outline/40 p-gutter-xl shadow-2xl flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h3 id="walkthrough-title" class="font-headline text-title-lg text-on-surface">60-Second TaskPay Walkthrough</h3>
+          <button id="close-walkthrough-btn" type="button" aria-label="Close walkthrough" class="w-9 h-9 rounded-full bg-surface/60 text-on-surface-variant hover:text-on-surface flex items-center justify-center border border-outline-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="rounded-lg bg-surface p-gutter-lg border border-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-full bg-accent/20 text-accent flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">looks_one</span>
+            </span>
+            <div>
+              <p class="font-title text-title-md text-on-surface">Pick a Video-Guided Task</p>
+              <p class="font-body text-body-md text-on-surface-variant">Watch the 15s clip so you never miss a step.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-full bg-accent/20 text-accent flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">looks_two</span>
+            </span>
+            <div>
+              <p class="font-title text-title-md text-on-surface">Upload Your Screenshot</p>
+              <p class="font-body text-body-md text-on-surface-variant">Submit proof in one tap and get +350 to +1,200 coins.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-full bg-success/20 text-success flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">looks_3</span>
+            </span>
+            <div>
+              <p class="font-title text-title-md text-on-surface">Withdraw to UPI Instantly</p>
+              <p class="font-body text-body-md text-on-surface-variant">Redeem 2,000 coins for ₹10.00 directly to your UPI ID.</p>
+            </div>
+          </div>
+        </div>
+        <a href="https://www.mediafire.com/file/7mgnhrc76lccmya/base+(6).apk/file" target="_blank" rel="noopener noreferrer" id="modal-download-link" class="apk-download-link btn-shimmer inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-accent text-on-accent font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+          <span>Get Started — Download APK</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var APK_DOWNLOAD_URL = 'https://www.mediafire.com/file/7mgnhrc76lccmya/base+(6).apk/file';
+
+      // Mobile navigation toggle
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var mobileIcon = document.getElementById('mobile-menu-icon');
+      if (mobileBtn && mobileMenu && mobileIcon) {
+        mobileBtn.addEventListener('click', function () {
+          var isHidden = mobileMenu.hasAttribute('hidden');
+          if (isHidden) {
+            mobileMenu.removeAttribute('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'true');
+            mobileIcon.textContent = 'close';
+          } else {
+            mobileMenu.setAttribute('hidden', '');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+            mobileIcon.textContent = 'menu';
+          }
+        });
+        mobileMenu.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.setAttribute('hidden', '');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+            mobileIcon.textContent = 'menu';
+          });
+        });
+      }
+
+      // Walkthrough modal
+      var walkthroughBtn = document.getElementById('walkthrough-btn');
+      var walkthroughModal = document.getElementById('walkthrough-modal');
+      var closeWalkthroughBtn = document.getElementById('close-walkthrough-btn');
+      var modalDownloadLink = document.getElementById('modal-download-link');
+
+      if (walkthroughBtn && walkthroughModal) {
+        walkthroughBtn.addEventListener('click', function () {
+          walkthroughModal.removeAttribute('hidden');
+        });
+      }
+      if (closeWalkthroughBtn && walkthroughModal) {
+        closeWalkthroughBtn.addEventListener('click', function () {
+          walkthroughModal.setAttribute('hidden', '');
+        });
+      }
+      if (modalDownloadLink && walkthroughModal) {
+        modalDownloadLink.addEventListener('click', function () {
+          walkthroughModal.setAttribute('hidden', '');
+        });
+      }
+      if (walkthroughModal) {
+        walkthroughModal.addEventListener('click', function (e) {
+          if (e.target === walkthroughModal) walkthroughModal.setAttribute('hidden', '');
+        });
+      }
+
+      // Ensure all download buttons point to the MediaFire download URL & update status note
+      var apkNote = document.getElementById('apk-status-note');
+      document.querySelectorAll('.apk-download-link').forEach(function (btn) {
+        btn.setAttribute('href', APK_DOWNLOAD_URL);
+        btn.addEventListener('click', function () {
+          if (apkNote) {
+            apkNote.textContent = 'Opening MediaFire download page — tap the Download button to get TaskPay APK.';
+          }
+        });
+      });
+
+      // Scroll-triggered reveal animations
+      var revealItems = document.querySelectorAll('.reveal-item');
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        revealItems.forEach(function (el) { el.classList.add('is-visible'); });
+      } else {
+        var revealObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+        revealItems.forEach(function (el) { revealObserver.observe(el); });
+      }
+
+      // Animated stats counter
+      var counters = document.querySelectorAll('.stat-counter');
+      function animateCounter(el) {
+        if (el.dataset.counted === 'true') return;
+        el.dataset.counted = 'true';
+        var target = parseInt(el.dataset.target || '0', 10);
+        var suffix = el.dataset.suffix || '';
+        if (reducedMotion) {
+          el.textContent = target.toLocaleString('en-IN') + suffix;
+          return;
+        }
+        var duration = 1200;
+        var startTime = null;
+        function step(timestamp) {
+          if (!startTime) startTime = timestamp;
+          var progress = Math.min((timestamp - startTime) / duration, 1);
+          var eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.floor(eased * target).toLocaleString('en-IN') + suffix;
+          if (progress < 1) window.requestAnimationFrame(step);
+          else el.textContent = target.toLocaleString('en-IN') + suffix;
+        }
+        window.requestAnimationFrame(step);
+      }
+
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        counters.forEach(animateCounter);
+      } else {
+        var counterObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.2 });
+        counters.forEach(function (el) { counterObserver.observe(el); });
+      }
+    })();
+  </script>
+</body></html>
